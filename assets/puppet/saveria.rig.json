@@ -1,0 +1,324 @@
+{
+  "$schema": "https://saveria.local/schema/rig.v1.json",
+  "name": "Saveria Nullbyte",
+  "version": "1.0.0",
+  "track": "Track A (Code-driven procedural puppet)",
+  "canvas": {
+    "width": 1280,
+    "height": 960,
+    "targetFps": 60
+  },
+  "layers": [
+    {
+      "id": "halo_bar",
+      "file": "prop_floppy.png",
+      "zOrder": 5,
+      "parent": "head",
+      "offset": [
+        0,
+        -220
+      ]
+    },
+    {
+      "id": "portrait_base",
+      "file": "portrait_base.png",
+      "zOrder": 20,
+      "parent": "root",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ahoge_spinner",
+      "file": "ahoge_spinner.png",
+      "zOrder": 35,
+      "parent": "head",
+      "offset": [
+        10,
+        -180
+      ],
+      "pivot": [
+        0.5,
+        0.9
+      ]
+    },
+    {
+      "id": "sclera_L",
+      "file": "sclera_L.png",
+      "zOrder": 40,
+      "parent": "eye_L",
+      "offset": [
+        -44,
+        -30
+      ]
+    },
+    {
+      "id": "sclera_R",
+      "file": "sclera_R.png",
+      "zOrder": 41,
+      "parent": "eye_R",
+      "offset": [
+        44,
+        -30
+      ]
+    },
+    {
+      "id": "iris_L",
+      "file": "iris_L.png",
+      "zOrder": 42,
+      "parent": "eye_L",
+      "offset": [
+        -44,
+        -30
+      ]
+    },
+    {
+      "id": "iris_R",
+      "file": "iris_R.png",
+      "zOrder": 43,
+      "parent": "eye_R",
+      "offset": [
+        44,
+        -30
+      ]
+    },
+    {
+      "id": "eye_lid_L",
+      "file": "eye_lid_L_open.png",
+      "zOrder": 45,
+      "parent": "eye_L",
+      "offset": [
+        -44,
+        -30
+      ]
+    },
+    {
+      "id": "eye_lid_R",
+      "file": "eye_lid_R_open.png",
+      "zOrder": 46,
+      "parent": "eye_R",
+      "offset": [
+        44,
+        -30
+      ]
+    },
+    {
+      "id": "eyebrow_L",
+      "file": "eyebrow_L.png",
+      "zOrder": 48,
+      "parent": "head",
+      "offset": [
+        -44,
+        -65
+      ]
+    },
+    {
+      "id": "eyebrow_R",
+      "file": "eyebrow_R.png",
+      "zOrder": 49,
+      "parent": "head",
+      "offset": [
+        44,
+        -65
+      ]
+    },
+    {
+      "id": "mouth",
+      "file": "mouth_smile.png",
+      "zOrder": 50,
+      "parent": "head",
+      "offset": [
+        0,
+        35
+      ]
+    },
+    {
+      "id": "hand_L",
+      "file": "hand_wave.png",
+      "zOrder": 60,
+      "parent": "arm_L",
+      "offset": [
+        -160,
+        120
+      ]
+    },
+    {
+      "id": "prop",
+      "file": "prop_floppy.png",
+      "zOrder": 70,
+      "parent": "root",
+      "offset": [
+        180,
+        100
+      ]
+    }
+  ],
+  "swapSets": {
+    "mouth": [
+      "mouth_closed",
+      "mouth_smile",
+      "mouth_A",
+      "mouth_I",
+      "mouth_U",
+      "mouth_E",
+      "mouth_O",
+      "mouth_laugh",
+      "mouth_ERR",
+      "mouth_blep"
+    ],
+    "eye_lid_L": [
+      "eye_lid_L_open",
+      "eye_lid_L_closed"
+    ],
+    "eye_lid_R": [
+      "eye_lid_R_open",
+      "eye_lid_R_closed"
+    ],
+    "hand_L": [
+      "hand_wave",
+      "hand_point",
+      "hand_fist",
+      "hand_peace",
+      "hand_clasped",
+      "hand_gameboy",
+      "hand_open_up"
+    ],
+    "prop": [
+      "prop_floppy",
+      "prop_gamepad",
+      "prop_cursor",
+      "prop_pixel_heart",
+      "prop_checker_cube"
+    ]
+  },
+  "parameters": {
+    "ParamAngleX": {
+      "min": -30.0,
+      "default": 0.0,
+      "max": 30.0
+    },
+    "ParamAngleY": {
+      "min": -30.0,
+      "default": 0.0,
+      "max": 30.0
+    },
+    "ParamAngleZ": {
+      "min": -30.0,
+      "default": 0.0,
+      "max": 30.0
+    },
+    "ParamBodyAngleX": {
+      "min": -15.0,
+      "default": 0.0,
+      "max": 15.0
+    },
+    "ParamBodyAngleZ": {
+      "min": -15.0,
+      "default": 0.0,
+      "max": 15.0
+    },
+    "ParamEyeLOpen": {
+      "min": 0.0,
+      "default": 1.0,
+      "max": 1.2
+    },
+    "ParamEyeROpen": {
+      "min": 0.0,
+      "default": 1.0,
+      "max": 1.2
+    },
+    "ParamEyeBallX": {
+      "min": -1.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamEyeBallY": {
+      "min": -1.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamBrowLY": {
+      "min": -1.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamBrowRY": {
+      "min": -1.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamMouthOpenY": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamMouthForm": {
+      "min": -1.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamBreath": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamCheekBlush": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamIntegrityLevel": {
+      "min": 0.0,
+      "default": 85.0,
+      "max": 100.0
+    },
+    "ParamGlitchAmount": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamSpinSpeed": {
+      "min": 0.0,
+      "default": 1.0,
+      "max": 5.0
+    },
+    "ParamPixelDissolve": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamEyeSwap": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    },
+    "ParamWireframeAmount": {
+      "min": 0.0,
+      "default": 0.0,
+      "max": 1.0
+    }
+  },
+  "physics": {
+    "ahoge_spinner": {
+      "stiffness": 0.8,
+      "damping": 0.4,
+      "mass": 0.2
+    },
+    "hair_front": {
+      "stiffness": 0.6,
+      "damping": 0.5,
+      "mass": 0.4
+    },
+    "hair_sides": {
+      "stiffness": 0.5,
+      "damping": 0.6,
+      "mass": 0.6
+    },
+    "halo_bob": {
+      "stiffness": 0.4,
+      "damping": 0.7,
+      "mass": 0.3
+    }
+  }
+}

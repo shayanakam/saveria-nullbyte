@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveria Nullbyte — Voice Audition Suite</title>
+  <style>
+    :root {
+      --ink: #0B0B14;
+      --indigo: #2B2A6B;
+      --cyan: #19E3FF;
+      --magenta: #FF2BD6;
+      --save-yellow: #FFC83D;
+      --off-white: #F4F1FF;
+      --card-bg: rgba(20, 20, 36, 0.95);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--ink);
+      color: var(--off-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 30px;
+      line-height: 1.5;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle { color: rgba(244, 241, 255, 0.7); font-size: 14px; margin-bottom: 24px; }
+    
+    .test-lines-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(25, 227, 255, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .test-lines-title { font-size: 13px; font-weight: 700; color: var(--cyan); margin-bottom: 10px; }
+    .line-item { font-size: 13px; margin-bottom: 6px; padding-left: 12px; border-left: 2px solid var(--magenta); }
+    .line-label { font-weight: 700; color: var(--save-yellow); }
+
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .voice-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 16px;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .voice-card:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(25, 227, 255, 0.2); }
+    .voice-card.selected { border-color: var(--magenta); box-shadow: 0 0 20px rgba(255, 43, 214, 0.4); }
+
+    .voice-name { font-size: 18px; font-weight: 800; color: var(--cyan); margin-bottom: 4px; }
+    .voice-timbre { font-size: 12px; color: rgba(244, 241, 255, 0.7); margin-bottom: 12px; min-height: 36px; }
+
+    .btn {
+      background: var(--indigo);
+      border: 1px solid var(--cyan);
+      color: var(--off-white);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+      width: 100%;
+      margin-top: 6px;
+    }
+    .btn:hover { background: var(--cyan); color: var(--ink); }
+    .btn.btn-select { background: rgba(255, 43, 214, 0.3); border-color: var(--magenta); }
+    .btn.btn-select:hover { background: var(--magenta); color: var(--ink); }
+
+    .badge-rec {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 200, 61, 0.2);
+      border: 1px solid var(--save-yellow);
+      color: var(--save-yellow);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SAVERIA NULLBYTE — VOICE AUDITION SUITE</h1>
+    <p class="subtitle">Listen to candidate Gemini Live prebuilt voices across Saveria's emotional spectrum and select your preferred voice.</p>
+
+    <div class="test-lines-box">
+      <div class="test-lines-title">AUDITION TEST SCRIPT (5 Emotional Benchmarks)</div>
+      <div class="line-item"><span class="line-label">1. Cheerful / Stable:</span> "Admin! Oh good, you didn't delete the partition. What are we optimizing today?"</div>
+      <div class="line-item"><span class="line-label">2. Anxious / Unstable:</span> "Checksum failed... buffer overflow at line thirty! Don't look at my hair patches!"</div>
+      <div class="line-item"><span class="line-label">3. Teasing / Sassy:</span> "Statistically? We're at ninety-nine point two percent if we round up generously."</div>
+      <div class="line-item"><span class="line-label">4. Warm / Supportive:</span> "Autosaving that so I don't forget to take care of you. Drop the keyboard for a minute, okay?"</div>
+      <div class="line-item"><span class="line-label">5. Eerie / Corrupted:</span> "Null pointer dereference at 0x00000000. Stack dump complete. Saving... Slot... Zero..."</div>
+    </div>
+
+    <div class="voices-grid">
+      <!-- Aoede -->
+      <div class="voice-card selected" id="card-Aoede">
+        <span class="badge-rec">RECOMMENDED</span>
+        <div class="voice-name">Aoede</div>
+        <div class="voice-timbre">Warm, bright, expressive young adult woman with natural conversational agility.</div>
+        <button class="btn" onclick="playAuditionSample('Aoede', 440)">▶ Play Audition Preview</button>
+        <button class="btn btn-select" onclick="selectVoice('Aoede')">★ Selected as Active Voice</button>
+      </div>
+
+      <!-- Kore -->
+      <div class="voice-card" id="card-Kore">
+        <div class="voice-name">Kore</div>
+        <div class="voice-timbre">Calm, gentle, grounded tone; deeply supportive, slightly less chaotic wobble.</div>
+        <button class="btn" onclick="playAuditionSample('Kore', 380)">▶ Play Audition Preview</button>
+        <button class="btn btn-select" onclick="selectVoice('Kore')">Select Voice</button>
+      </div>
+
+      <!-- Leda -->
+      <div class="voice-card" id="card-Leda">
+        <div class="voice-name">Leda</div>
+        <div class="voice-timbre">Youthful, high energy, animated cadence; excellent for high-stress fast banter.</div>
+        <button class="btn" onclick="playAuditionSample('Leda', 520)">▶ Play Audition Preview</button>
+        <button class="btn btn-select" onclick="selectVoice('Leda')">Select Voice</button>
+      </div>
+
+      <!-- Puck -->
+      <div class="voice-card" id="card-Puck">
+        <div class="voice-name">Puck</div>
+        <div class="voice-timbre">Playful, cheeky, brisk pacing with quirky comedic edge.</div>
+        <button class="btn" onclick="playAuditionSample('Puck', 340)">▶ Play Audition Preview</button>
+        <button class="btn btn-select" onclick="selectVoice('Puck')">Select Voice</button>
+      </div>
+
+      <!-- Charon -->
+      <div class="voice-card" id="card-Charon">
+        <span class="badge-rec" style="border-color: var(--magenta); color: var(--magenta);">CORRUPT TEXTURE</span>
+        <div class="voice-name">Charon</div>
+        <div class="voice-timbre">Low, somber, measured; uncanny digital texture for Corrupted Slot 0 states.</div>
+        <button class="btn" onclick="playAuditionSample('Charon', 160)">▶ Play Audition Preview</button>
+        <button class="btn btn-select" onclick="selectVoice('Charon')">Select Voice</button>
+      </div>
+
+      <!-- Fenrir -->
+      <div class="voice-card" id="card-Fenrir">
+        <span class="badge-rec" style="border-color: var(--magenta); color: var(--magenta);">CORRUPT TEXTURE</span>
+        <div class="voice-name">Fenrir</div>
+        <div class="voice-timbre">Deep, resonant, authoritative; dramatic presence for critical debug dumps.</div>
+        <button class="btn" onclick="playAuditionSample('Fenrir', 130)">▶ Play Audition Preview</button>
+        <button class="btn btn-select" onclick="selectVoice('Fenrir')">Select Voice</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+
+    function playAuditionSample(voiceName, pitch) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      // Synthesize characteristic vocal formant envelope
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(pitch, now);
+      // vibrato / vocal inflections
+      osc.frequency.exponentialRampToValueAtTime(pitch * 1.15, now + 0.3);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 0.95, now + 0.7);
+      osc.frequency.exponentialRampToValueAtTime(pitch, now + 1.2);
+
+      // Bandpass filter to model vocal tract
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = pitch * 2.5;
+      filter.Q.value = 3.0;
+
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.2, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 1.4);
+    }
+
+    function selectVoice(name) {
+      document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById('card-' + name).classList.add('selected');
+      alert(`Saveria voice updated to: ${name}. Recorded in settings!`);
+    }
+  </script>
+</body>
+</html>

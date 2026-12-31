@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saveria Nullbyte — Slot 0 AI Companion</title>
+  <style>
+    :root {
+      --ink: #0B0B14;
+      --indigo: #2B2A6B;
+      --cyan: #19E3FF;
+      --magenta: #FF2BD6;
+      --save-yellow: #FFC83D;
+      --off-white: #F4F1FF;
+      --card-bg: rgba(20, 20, 36, 0.85);
+      --border-color: rgba(25, 227, 255, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--ink);
+      color: var(--off-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar: Integrity Halo Progress Bar & Status */
+    header {
+      background: rgba(11, 11, 20, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: var(--indigo);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Halo Integrity Meter */
+    .integrity-halo-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 480px;
+      margin: 0 24px;
+    }
+
+    .halo-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--save-yellow);
+      letter-spacing: 0.5px;
+      min-width: 130px;
+    }
+
+    .halo-track {
+      flex: 1;
+      height: 10px;
+      background: #18182b;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 200, 61, 0.4);
+      position: relative;
+    }
+
+    .halo-fill {
+      height: 100%;
+      width: 85%;
+      background: linear-gradient(90deg, var(--magenta), var(--cyan), var(--save-yellow));
+      transition: width 0.4s ease, background 0.4s ease;
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button.btn {
+      background: rgba(43, 42, 107, 0.6);
+      border: 1px solid var(--border-color);
+      color: var(--off-white);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+    }
+
+    button.btn:hover {
+      background: var(--cyan);
+      color: var(--ink);
+      border-color: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    button.btn-danger {
+      border-color: rgba(255, 43, 214, 0.5);
+    }
+    button.btn-danger:hover {
+      background: var(--magenta);
+      color: var(--ink);
+      box-shadow: 0 0 8px var(--magenta);
+    }
+
+    /* Main Workspace */
+    main {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Avatar Canvas Stage */
+    .avatar-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at center, #1a1936 0%, var(--ink) 80%);
+    }
+
+    #avatar-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Speech & Emotion Floating Overlay */
+    .emotion-pill {
+      position: absolute;
+      bottom: 90px;
+      background: rgba(11, 11, 20, 0.85);
+      border: 1px solid var(--cyan);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(25, 227, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.3s;
+    }
+
+    /* Bottom Control Bar */
+    .control-dock {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+
+    .mic-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      background: rgba(25, 227, 255, 0.15);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+
+    .mic-btn.active {
+      background: var(--cyan);
+      color: var(--ink);
+      box-shadow: 0 0 16px var(--cyan);
+      animation: pulse 1.5s infinite;
+    }
+
+    .mic-btn.muted {
+      border-color: var(--magenta);
+      background: rgba(255, 43, 214, 0.2);
+      color: var(--magenta);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(25, 227, 255, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(25, 227, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(25, 227, 255, 0); }
+    }
+
+    .dock-input {
+      background: rgba(11, 11, 20, 0.8);
+      border: 1px solid rgba(25, 227, 255, 0.3);
+      border-radius: 16px;
+      padding: 8px 14px;
+      color: var(--off-white);
+      font-size: 13px;
+      width: 320px;
+      outline: none;
+    }
+    .dock-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 8px rgba(25, 227, 255, 0.4);
+    }
+
+    /* Right Sidebar: Transcript & Tool Logs */
+    .sidebar {
+      width: 360px;
+      background: rgba(14, 14, 26, 0.95);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    .sidebar-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .transcript-feed {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-bubble {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      user-select: text;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: rgba(43, 42, 107, 0.7);
+      border: 1px solid rgba(25, 227, 255, 0.4);
+      color: var(--off-white);
+    }
+
+    .chat-bubble.sav {
+      align-self: flex-start;
+      background: rgba(20, 20, 36, 0.9);
+      border: 1px solid rgba(255, 43, 214, 0.4);
+      color: var(--off-white);
+    }
+
+    .chat-bubble .speaker-tag {
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .chat-bubble.user .speaker-tag { color: var(--cyan); }
+    .chat-bubble.sav .speaker-tag { color: var(--magenta); }
+
+    .tool-tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 200, 61, 0.2);
+      border: 1px solid var(--save-yellow);
+      color: var(--save-yellow);
+      margin-top: 6px;
+      font-family: monospace;
+    }
+
+    /* Metrics HUD */
+    .metrics-bar {
+      padding: 8px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: rgba(244, 241, 255, 0.6);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--ink);
+      border: 1px solid var(--cyan);
+      border-radius: 12px;
+      width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 0 24px rgba(25, 227, 255, 0.3);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .setting-group {
+      margin-bottom: 14px;
+    }
+
+    .setting-label {
+      font-size: 12px;
+      color: var(--off-white);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .setting-slider {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header with Integrity Halo Progress Bar -->
+  <header>
+    <div class="brand">
+      <div class="brand-title">SAVERIA NULLBYTE</div>
+      <div id="status-badge" class="status-badge">MOCK MODE</div>
+    </div>
+
+    <div class="integrity-halo-bar">
+      <div id="halo-label" class="halo-label">INTEGRITY: 85% [STABLE]</div>
+      <div class="halo-track">
+        <div id="halo-fill" class="halo-fill"></div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn" onclick="patchIntegrity()">+5 Patch</button>
+      <button class="btn btn-danger" onclick="glitchIntegrity()">-5 Glitch</button>
+      <button class="btn" onclick="rebootSaveria()">Reboot (100%)</button>
+      <button class="btn" onclick="openAudition()">Audition</button>
+      <button class="btn" onclick="openSettings()">Settings</button>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main>
+    <!-- Avatar Canvas Stage -->
+    <div class="avatar-stage">
+      <canvas id="avatar-canvas"></canvas>
+
+      <div id="emotion-pill" class="emotion-pill">
+        <span id="emotion-icon">✨</span>
+        <span id="emotion-text">bright_smile (1.0)</span>
+      </div>
+
+      <!-- Bottom Audio Dock -->
+      <div class="control-dock">
+        <button id="mic-btn" class="mic-btn" title="Push-to-Talk (Hold Space) or Toggle Mic">🎤</button>
+        <input id="text-input" class="dock-input" type="text" placeholder="Talk to Saveria or type a message... [Press Enter]" />
+        <button id="interrupt-btn" class="btn btn-danger" title="Interrupt Saveria (Barge-in)">Cut / Stop</button>
+      </div>
+    </div>
+
+    <!-- Right Sidebar (Transcripts & State) -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <span>CONVERSATION TRANSCRIPT</span>
+        <button class="btn" style="padding: 2px 8px; font-size: 10px;" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="transcript-feed" class="transcript-feed">
+        <div class="chat-bubble sav">
+          <div class="speaker-tag">Saveria Nullbyte</div>
+          <div>Autosaving Slot 0... Systems initialized, Admin! What are we optimizing today?</div>
+          <span class="tool-tag">tool: set_emotion(bright_smile)</span>
+        </div>
+      </div>
+      <div class="metrics-bar">
+        <span id="hud-latency">Latency: -- ms</span>
+        <span id="hud-audio">Audio: 0.0m</span>
+        <span id="hud-cost">Est: $0.000</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-title">
+        <span>Settings & Personality Dials</span>
+        <button class="btn" style="padding: 2px 8px;" onclick="closeSettings()">✕</button>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Sass: <span id="val-sass">70</span>%</label>
+        <input type="range" class="setting-slider" min="0" max="100" value="70" oninput="updateDial('sass', this.value)" />
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Chaos & Glitch Tendency: <span id="val-chaos">40</span>%</label>
+        <input type="range" class="setting-slider" min="0" max="100" value="40" oninput="updateDial('chaos', this.value)" />
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Warmth: <span id="val-warmth">85</span>%</label>
+        <input type="range" class="setting-slider" min="0" max="100" value="85" oninput="updateDial('warmth', this.value)" />
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Lore Drop Frequency: <span id="val-lore">50</span>%</label>
+        <input type="range" class="setting-slider" min="0" max="100" value="50" oninput="updateDial('loreDropFrequency', this.value)" />
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Photosensitivity Safe Mode</label>
+        <input type="checkbox" id="chk-safe-mode" checked /> Enable (Caps flash rates and strobes)
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Corruption Audio Bitcrusher Filter</label>
+        <input type="checkbox" id="chk-dsp" checked /> Enable audio degradation when corrupted
+      </div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+        <button class="btn" onclick="closeSettings()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

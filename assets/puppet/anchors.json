@@ -1,0 +1,545 @@
+{
+  "portrait_base": {
+    "file": "portrait_base.png",
+    "width": 270,
+    "height": 328,
+    "anchor": [
+      0.5,
+      0.5
+    ]
+  },
+  "ahoge_spinner": {
+    "file": "ahoge_spinner.png",
+    "width": 80,
+    "height": 80,
+    "anchor": [
+      0.5,
+      0.9
+    ]
+  },
+  "mouth_closed": {
+    "file": "mouth_closed.png",
+    "width": 193,
+    "height": 29,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      91,
+      284,
+      127,
+      156
+    ]
+  },
+  "mouth_smile": {
+    "file": "mouth_smile.png",
+    "width": 183,
+    "height": 50,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      429,
+      612,
+      123,
+      173
+    ]
+  },
+  "mouth_A": {
+    "file": "mouth_A.png",
+    "width": 109,
+    "height": 143,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      801,
+      910,
+      71,
+      214
+    ]
+  },
+  "mouth_E": {
+    "file": "mouth_E.png",
+    "width": 188,
+    "height": 89,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1097,
+      1285,
+      96,
+      185
+    ]
+  },
+  "mouth_U": {
+    "file": "mouth_U.png",
+    "width": 54,
+    "height": 77,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      160,
+      214,
+      347,
+      424
+    ]
+  },
+  "mouth_I": {
+    "file": "mouth_I.png",
+    "width": 182,
+    "height": 104,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      429,
+      611,
+      332,
+      436
+    ]
+  },
+  "mouth_O": {
+    "file": "mouth_O.png",
+    "width": 98,
+    "height": 147,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      807,
+      905,
+      311,
+      458
+    ]
+  },
+  "mouth_laugh": {
+    "file": "mouth_laugh.png",
+    "width": 215,
+    "height": 136,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1085,
+      1300,
+      318,
+      454
+    ]
+  },
+  "mouth_frown": {
+    "file": "mouth_frown.png",
+    "width": 174,
+    "height": 51,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      433,
+      607,
+      595,
+      646
+    ]
+  },
+  "mouth_ERR": {
+    "file": "mouth_ERR.png",
+    "width": 259,
+    "height": 57,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      726,
+      985,
+      593,
+      650
+    ]
+  },
+  "mouth_blep": {
+    "file": "mouth_blep.png",
+    "width": 211,
+    "height": 142,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1088,
+      1299,
+      560,
+      702
+    ]
+  },
+  "iris_L": {
+    "file": "iris_L.png",
+    "width": 124,
+    "height": 126,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      90,
+      214,
+      80,
+      206
+    ]
+  },
+  "sclera_L": {
+    "file": "sclera_L.png",
+    "width": 130,
+    "height": 131,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      264,
+      394,
+      77,
+      208
+    ]
+  },
+  "iris_R": {
+    "file": "iris_R.png",
+    "width": 125,
+    "height": 126,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      526,
+      651,
+      80,
+      206
+    ]
+  },
+  "sclera_R": {
+    "file": "sclera_R.png",
+    "width": 134,
+    "height": 130,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      700,
+      834,
+      78,
+      208
+    ]
+  },
+  "eye_lid_L_open": {
+    "file": "eye_lid_L_open.png",
+    "width": 303,
+    "height": 194,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      63,
+      366,
+      245,
+      439
+    ]
+  },
+  "eye_lid_R_open": {
+    "file": "eye_lid_R_open.png",
+    "width": 303,
+    "height": 189,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      499,
+      802,
+      250,
+      439
+    ]
+  },
+  "eye_lid_L_closed": {
+    "file": "eye_lid_L_closed.png",
+    "width": 166,
+    "height": 162,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      923,
+      1089,
+      96,
+      258
+    ]
+  },
+  "eye_lid_R_closed": {
+    "file": "eye_lid_R_closed.png",
+    "width": 166,
+    "height": 162,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1151,
+      1317,
+      96,
+      258
+    ]
+  },
+  "eyebrow_L": {
+    "file": "eyebrow_L.png",
+    "width": 155,
+    "height": 78,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      934,
+      1089,
+      321,
+      399
+    ]
+  },
+  "eyebrow_R": {
+    "file": "eyebrow_R.png",
+    "width": 156,
+    "height": 79,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1150,
+      1306,
+      320,
+      399
+    ]
+  },
+  "arm_L_base": {
+    "file": "arm_L_base.png",
+    "width": 193,
+    "height": 630,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      64,
+      257,
+      68,
+      698
+    ]
+  },
+  "arm_R_base": {
+    "file": "arm_R_base.png",
+    "width": 194,
+    "height": 631,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      347,
+      541,
+      67,
+      698
+    ]
+  },
+  "hand_wave": {
+    "file": "hand_wave.png",
+    "width": 228,
+    "height": 223,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      621,
+      849,
+      56,
+      279
+    ]
+  },
+  "hand_fist": {
+    "file": "hand_fist.png",
+    "width": 260,
+    "height": 189,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      839,
+      1099,
+      90,
+      279
+    ]
+  },
+  "hand_point": {
+    "file": "hand_point.png",
+    "width": 274,
+    "height": 151,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1046,
+      1320,
+      79,
+      230
+    ]
+  },
+  "hand_peace": {
+    "file": "hand_peace.png",
+    "width": 232,
+    "height": 239,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      617,
+      849,
+      280,
+      519
+    ]
+  },
+  "hand_clasped": {
+    "file": "hand_clasped.png",
+    "width": 258,
+    "height": 239,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      841,
+      1099,
+      280,
+      519
+    ]
+  },
+  "hand_gameboy": {
+    "file": "hand_gameboy.png",
+    "width": 264,
+    "height": 225,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1054,
+      1318,
+      294,
+      519
+    ]
+  },
+  "hand_open_up": {
+    "file": "hand_open_up.png",
+    "width": 278,
+    "height": 191,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      1040,
+      1318,
+      520,
+      711
+    ]
+  },
+  "prop_gamepad": {
+    "file": "prop_gamepad.png",
+    "width": 482,
+    "height": 331,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      164,
+      646,
+      68,
+      399
+    ]
+  },
+  "prop_floppy": {
+    "file": "prop_floppy.png",
+    "width": 347,
+    "height": 278,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      796,
+      1143,
+      70,
+      348
+    ]
+  },
+  "prop_cursor": {
+    "file": "prop_cursor.png",
+    "width": 275,
+    "height": 336,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      147,
+      422,
+      384,
+      720
+    ]
+  },
+  "prop_pixel_heart": {
+    "file": "prop_pixel_heart.png",
+    "width": 225,
+    "height": 182,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      613,
+      838,
+      480,
+      662
+    ]
+  },
+  "prop_checker_cube": {
+    "file": "prop_checker_cube.png",
+    "width": 316,
+    "height": 316,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "orig_box": [
+      976,
+      1292,
+      400,
+      716
+    ]
+  }
+}

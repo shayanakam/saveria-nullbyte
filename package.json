@@ -1,0 +1,27 @@
+{
+  "name": "saveria-nullbyte",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Saveria Nullbyte: Local AI Desktop Companion and Live2D/WebGL Puppet",
+  "type": "module",
+  "scripts": {
+    "doctor": "node --experimental-strip-types scripts/doctor.ts",
+    "probe": "node --experimental-strip-types scripts/probe-live.ts",
+    "simulate": "node --experimental-strip-types scripts/simulate.ts",
+    "start": "node --experimental-strip-types scripts/start.ts",
+    "test": "node --test --experimental-strip-types tests/integrity.test.ts tests/tools.test.ts tests/memory.test.ts tests/mock-gemini.test.ts tests/spring.test.ts tests/performance-director.test.ts",
+    "mock": "node --experimental-strip-types scripts/mock.ts"
+  },
+  "keywords": [
+    "vtuber",
+    "gemini-live",
+    "ai-companion",
+    "webgl",
+    "pixijs"
+  ],
+  "author": "Dev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}
